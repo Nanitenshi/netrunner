@@ -271,7 +271,22 @@ Set absolute `FORGE_JAVA`, `FORGE_RUNTIME` and `FORGE_CLASSES` paths on the serv
 The lobby exposes **Automatik-Testtisch · Forge** when configured. The production
 Docker image does not bundle Java, Forge assets or compiled classes.
 
-Application checks: `pnpm test` and `pnpm build`. With Forge configured:
+Application checks: `pnpm test` and `pnpm build`. For the complete headless
+Forge suite, install the app dependencies, set `FORGE_RUNTIME` to the absolute
+path of a clean unpacked release (no `forge.profile.properties`), and select JDK 17 via `JAVA_HOME` or `PATH`:
+
+```sh
+node scripts/test-forge-native.mjs
+node scripts/test-forge-native.mjs forge-commander forge-payments
+```
+
+The runner verifies the pinned files before compiling the bridge and Java test
+classes into a temporary directory. It uses a temporary Forge user profile,
+reports failing suites, and exits nonzero if any suite fails. `--help` lists the
+available suites. The runner does not apply individual scripts’ case filters, run
+browser checks, or replace full-match testing.
+
+To run individual scripts with a manually compiled and configured bridge:
 
 ```sh
 node scripts/test-forge.mjs

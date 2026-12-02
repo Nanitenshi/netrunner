@@ -294,3 +294,9 @@ ignored `.local/browser`. See the [Commander verification report](../deploy/FORG
 
 Keep Forge's GPL license and provide corresponding source when distributing the
 linked bridge. MTG card images and scripts have separate third-party rights.
+
+For the result snapshot after a natural defeat against Forge AI, compile
+`tests/ForgeFinishedSnapshotTest.java` against the compiled bridge and the
+pinned JAR, then run `ForgeFinishedSnapshotTest` from the runtime directory
+with those classpaths and Java 17. It tests zero life and the winning seat
+while the AI holds a Convoke spell; it is separate from the concession test.

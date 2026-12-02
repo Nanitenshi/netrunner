@@ -5,8 +5,7 @@ import {instanceDefinition} from './card-state.ts';
 export const casualOwnStops=[1,3,9,10];
 export const casualOpponentStops=[1,10];
 export const turnStage=(phase:number)=>phase<=2?'Upkeep':phase<10?'Spielzug':'Endstep';
-export const defaultOwnStops=[1,3,4,5,6,7,9,10];
-export const defaultOpponentStops=[4,5,6,7,10];
+export {defaultOwnStops, defaultOpponentStops} from './priority-defaults.ts';
 export type ReactionMode='off'|'always'|'auto';
 export interface AutoPriorityPolicy{enabled:boolean;ownStops:number[];opponentStops:number[];reactionMode?:ReactionMode;}
 // Costs and arbitrary Oracle conditions remain manual. Ambiguous answers keep priority.

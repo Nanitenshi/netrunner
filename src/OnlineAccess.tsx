@@ -11,9 +11,9 @@ export default function OnlineAccess({net}:{net:Network}){
    <button className="nexus-button" type="submit" disabled={busy||!net.available||!name.trim()}>{busy?'Verbindung wird hergestellt …':'Als Gast spielen'}</button>
    <p>Deine Decksammlung wird lokal in diesem Browser gespeichert. Für ein anderes Gerät kannst du deine Decks exportieren und dort importieren.</p>
   </form>}
-  <div><h2>{net.guestEnabled?'Discord ist optional':'Discord-Anmeldung'}</h2><p>{net.discordReady?'Mit Discord kannst du Decks zusätzlich in deinem Konto speichern.':'Discord-Anmeldung ist auf diesem Server nicht verfügbar.'}</p>
+  {(net.discordReady||!net.guestEnabled)&&<div><h2>{net.guestEnabled?'Discord ist optional':'Discord-Anmeldung'}</h2><p>{net.discordReady?'Mit Discord kannst du Decks zusätzlich in deinem Konto speichern.':'Discord-Anmeldung ist auf diesem Server nicht verfügbar.'}</p>
    {net.discordReady&&<a className="nexus-button" href="/auth/discord">Mit Discord anmelden ↗</a>}
    {!net.guestEnabled&&<p>{net.available?'Der Betreiber hat den Gastzugang deaktiviert.':'Verbindung zum Spielserver wird geprüft.'}</p>}
-  </div>
+  </div>}
  </div>;
 }

@@ -1,0 +1,112 @@
+/* One set of materials for the browser: ink, vellum lettering, aged brass and felt.
+   Card images carry the illustration. Controls use contrast, not effects, for hierarchy. */
+:root {
+  --tavern-ink: #171412;
+  --tavern-surface: #211c18;
+  --tavern-raised: #2a231d;
+  --tavern-line: #695846;
+  --tavern-line-soft: #d3aa7831;
+  --tavern-paper: #f3e7d5;
+  --tavern-muted: #cabbab;
+  --tavern-brass: #f9cc91;
+  --tavern-felt: #202e29;
+  --tavern-focus: #a5e3d1;
+}
+.entry-shell, .gate-shell.entry-shell, .home-gate.web-home { background: var(--tavern-ink); color: var(--tavern-paper); }
+.entry-shell::before, .entry-content.screen-decks::before { content: none; }
+.entry-shell .entry-header, .gate-shell.entry-shell .entry-header,
+.entry-shell .entry-footer, .gate-shell.entry-shell .entry-footer {
+  background: var(--tavern-ink); border-color: var(--tavern-line-soft); backdrop-filter: none;
+}
+.entry-shell .entry-header .brand-mark, .tabletop-app .topbar .brand-mark { color: var(--tavern-brass); }
+.entry-shell .brand-sub, .entry-shell .entry-version, .entry-shell .entry-footer,
+.entry-shell .entry-footer button, .entry-shell .profile-button small { color: var(--tavern-muted); }
+.entry-shell .profile-button > span { border-color: var(--tavern-line); background: var(--tavern-raised); color: var(--tavern-paper); }
+.entry-shell .entry-nav { background: var(--tavern-surface); border-color: var(--tavern-line-soft); }
+.entry-shell .entry-nav > button { color: var(--tavern-muted); }
+.entry-shell .entry-nav > button.active, .entry-shell .entry-nav > button:hover { color: var(--tavern-paper); background: #e7be8413; }
+.entry-shell .entry-nav > button.active::before { background: var(--tavern-brass); box-shadow: none; }
+.entry-shell .entry-content { min-width: 0; }
+.entry-shell .entry-content:not(.screen-home) { padding-inline: clamp(16px, 3.5vw, 48px); }
+.entry-shell :is(input, select, textarea) { color: var(--tavern-paper); background-color: var(--tavern-ink); border-color: var(--tavern-line); }
+.entry-shell :is(button, input, select, textarea, a):focus-visible,
+.tabletop-app :is(button, input, select, a):focus-visible,
+.forge-arena :is(button, input, select, a):focus-visible { outline: 2px solid var(--tavern-focus); outline-offset: 3px; }
+.entry-shell :is(.nexus-button, .room-controls > button, .lobby-login a.nexus-button) {
+  color: var(--tavern-paper); background: var(--tavern-raised); border: 1px solid var(--tavern-line); border-radius: 8px; min-height: 44px; box-shadow: none;
+}
+.entry-shell :is(.enter-arena, .lobby-login button[type=submit]) { background: var(--tavern-brass); color: #281b11; border-color: #ffe0af; border-radius: 8px; min-height: 44px; box-shadow: none; clip-path: none; }
+.entry-shell :is(.enter-arena, .lobby-login button[type=submit]):hover:not(:disabled) { background: #ffe0af; color: #281b11; }
+.entry-shell :is(.nexus-button, .enter-arena):disabled { opacity: .48; }
+.entry-shell .lobby-screen { max-width: 1050px; margin-inline: auto; }
+.entry-shell .lobby-intro { padding: clamp(25px, 5vw, 60px) 0 24px; }
+.entry-shell .lobby-intro h1, .entry-shell .section-intro h1 { margin: 8px 0 12px; color: var(--tavern-paper); font: 500 clamp(35px, 4vw, 58px)/1.04 Georgia,serif; letter-spacing: -.035em; }
+.entry-shell .lobby-intro > p { color: var(--tavern-muted); font: 400 15px/1.65 system-ui,sans-serif; margin: 0 0 16px; }
+.entry-shell .lobby-intro .micro-label, .entry-shell .room-options .micro-label { color: var(--tavern-brass); }
+.entry-shell :is(.lobby-login > div, .lobby-login > form, .room-options > section, .room-options > form, .room-panel, .profile-form, .settings-panel) {
+  padding: clamp(16px, 3vw, 28px); background: url('/environments/table-grain.svg'), var(--tavern-surface);
+  border: 1px solid var(--tavern-line-soft); border-radius: 12px; box-shadow: none;
+}
+.entry-shell .lobby-login, .entry-shell .room-options { gap: 14px; }
+.entry-shell .lobby-login > form:only-child, .entry-shell .lobby-login > div:only-child { grid-column: 1/-1; max-width: 570px; width: 100%; }
+.entry-shell :is(.lobby-login h2, .lobby-login h3, .room-options h2) { color: var(--tavern-paper); font: 500 25px/1.1 Georgia,serif; margin: 4px 0 14px; }
+.entry-shell :is(.lobby-login p, .lobby-note, .room-options p, .profile-status) { color: var(--tavern-muted); line-height: 1.65; }
+.entry-shell .lobby-login > form > p { margin: 13px 0 0; }
+.entry-shell .room-panel { background: var(--tavern-surface); }
+.entry-shell .lobby-seat { background: #211e19; border-color: var(--tavern-line-soft); border-radius: 9px; }
+.entry-shell .room-code { color: var(--tavern-brass); }
+.entry-shell .account-screen, .entry-shell .entry-settings { max-width: 1050px; margin-inline: auto; }
+.entry-shell .discord-connect, .entry-shell .auth-box { background: var(--tavern-ink); border-color: var(--tavern-line-soft); }
+
+/* The deck builder is a working surface, not a second landing page. */
+.entry-shell .workshop .workshop-heading {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  grid-column: 1 / -1; width: 100%; gap: 7px 16px; min-height: 0; height: auto; margin: 0; padding: 4px 0 14px;
+  border-bottom: 1px solid var(--tavern-line-soft); border-radius: 0; background: transparent;
+}
+.entry-shell .workshop .workshop-heading h1 { color: var(--tavern-paper); font: 500 clamp(32px, 4vw, 51px)/1.05 Georgia,serif; letter-spacing: -.035em; }
+.entry-shell .workshop .catalogue-badge { max-width: none; color: var(--tavern-muted); font-size: 11px; background: transparent; border: 0; padding: 0; }
+.entry-shell .workshop .catalogue-card { background: var(--tavern-surface); border-color: var(--tavern-line-soft); }
+.entry-shell .workshop :is(.workshop-hero-art, .workshop-mana-halo) { display: none; }
+.entry-shell .workshop :is(.workshop-main, .workshop-preview, .deck-library) { min-width: 0; }
+.entry-shell .workshop .workshop-tabs button[aria-selected=true] { color: var(--tavern-paper); border-color: var(--tavern-brass); }
+.entry-shell .workshop .workshop-card-stage > img { filter: none; box-shadow: 0 9px 23px #0007; }
+
+/* A real playmat is quieter than the cards atop it. Preserve all camera and board geometry. */
+.tabletop-app, .tabletop-app .workspace, .tabletop-app .game-client { background: var(--tavern-ink); color: var(--tavern-paper); }
+.tabletop-app :is(.topbar, .tt-player-nav, .hand-dock, .inspector, .turnbar, .table-heading) { background: var(--tavern-surface); border-color: var(--tavern-line-soft); box-shadow: none; }
+.tabletop-app :is(.brand, .tt-seat-title, .tt-mat-life) { color: var(--tavern-paper); }
+.tabletop-app .tt-viewport { background: #171a17; }
+.tavern-environment .tavern-room { background: url('/environments/table-grain.svg'), radial-gradient(ellipse at 42% 42%, #303c33, #191d19 73%); }
+.tavern-environment .tavern-shade, .tt-viewport .tavern-table .tavern-shade { background: radial-gradient(ellipse at center, transparent 44%, #15110d95); }
+.tavern-animated .tavern-shade { animation: table-ambient 16s ease-in-out infinite alternate; }
+@keyframes table-ambient { from { opacity: .74; } to { opacity: 1; } }
+.tabletop-app .tt-stage { border-color: #8d6e4d; box-shadow: 0 24px 40px #0007, inset 0 0 0 5px #211b15; }
+.tabletop-app .tt-mat { background: url('/environments/table-grain.svg'), var(--tavern-felt); box-shadow: inset 0 0 0 1px #e6d6ad16; border-color: #9caa9070; }
+.tabletop-app .tt-mat-art { mix-blend-mode: soft-light; }
+.tabletop-app .tt-mat-vignette { background: linear-gradient(160deg, #10201836, #15221b88); }
+.tabletop-app .tt-mat.tt-seat-active { border-color: var(--tavern-brass); box-shadow: inset 0 0 0 1px #f4c8885c; }
+.tabletop-app .tt-turn-tag { color: var(--tavern-brass); }
+.tabletop-app :is(.tt-mat-heading, .tt-mat-footer, .battlefield-reader, .tt-command-zone, .tt-library-pile) { border-color: #c2c7a841; }
+.tabletop-app .battlefield-reader { background: #141d18e8; }
+.tabletop-app :is(.tt-zone-heading, .tt-dense-lane-label, .tt-hand-count, .local-badge) { color: #d4d7bf; }
+.tabletop-app :is(.tt-holo-inlay, .tt-table-seams) { opacity: .12; }
+.tabletop-app :is(.tt-player-tab, .camera-tools-trigger, .tt-overview-button) { box-shadow: none; }
+.tabletop-app :is(.tt-player-tab[aria-pressed=true], .tt-overview-button[aria-pressed=true]) { border-color: var(--tavern-brass); }
+.tabletop-app :is(.tt-toolbar, .match-popup, .mechanics, .hand-dock) { border-color: var(--tavern-line-soft); }
+.tabletop-app .hand-dock .card:hover { box-shadow: 0 6px 18px #0006; }
+
+/* Match the automated table visually without touching rules or action handling. */
+.forge-arena { background: url('/environments/table-grain.svg'), var(--tavern-ink); color: var(--tavern-paper); }
+.forge-arena > header, .forge-arena :is( .forge-lobby, .forge-stack, .forge-phase, .forge-hand, .forge-opening) { background: var(--tavern-surface); border-color: var(--tavern-line-soft); }
+.forge-arena .forge-board { background: var(--tavern-felt); border-color: #c2c7a841; }
+@media (max-width: 760px) {
+  .entry-shell:not(.gate-shell) .entry-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 4px 7px; overflow: visible; }
+  .entry-shell:not(.gate-shell) .entry-nav > button { display: flex; flex-direction: column; justify-content: center; gap: 4px; white-space: nowrap; min-width: 0; min-height: 48px; padding: 0 2px; font-size: clamp(8px, 2.45vw, 11px); }
+  .entry-shell:not(.gate-shell) .entry-nav > button > svg:first-of-type { width: 17px; height: 17px; }
+  .entry-shell:not(.gate-shell) .entry-nav > button > svg:last-child, .entry-shell .nav-bottom { display: none; }
+  .entry-shell:not(.gate-shell) .entry-nav > button.active::before { left: 7px; right: 7px; bottom: 1px; }
+  .entry-shell :is(.lobby-login, .room-options) { grid-template-columns: minmax(0, 1fr); }
+  .tabletop-app :is(.topbar, .tt-player-nav, .hand-dock) { background: var(--tavern-ink); }
+}
+@media (prefers-reduced-motion: reduce) { .tavern-animated .tavern-shade { animation: none; } }

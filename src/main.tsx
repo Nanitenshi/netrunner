@@ -43,3 +43,6 @@ import './dense-board.css';
 import './mobile-play.css';
 
 import './safe-play.css';
+
+import './web-home.css';
+import './web-surfaces.css';

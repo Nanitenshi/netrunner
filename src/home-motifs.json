@@ -1,0 +1,137 @@
+[
+  {
+    "name": "The Ur-Dragon",
+    "mana": "{4}{W}{U}{B}{R}{G}",
+    "type": "Legendary Creature — Dragon Avatar",
+    "text": "Eminence — As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast.\nFlying\nWhenever one or more Dragons you control attack, draw that many cards, then you may put a permanent card from your hand onto the battlefield.",
+    "colors": [
+      "W",
+      "U",
+      "B",
+      "R",
+      "G"
+    ],
+    "power": "10",
+    "toughness": "10",
+    "id": "10d42b35-844f-4a64-9981-c6118d45e826",
+    "image": "/cards/10d42b35-844f-4a64-9981-c6118d45e826.jpg",
+    "art": "/mats/10d42b35-844f-4a64-9981-c6118d45e826.jpg",
+    "artist": "Jaime Jones",
+    "source": "https://scryfall.com/card/cmm/361/the-ur-dragon?utm_source=api",
+    "colorIdentity": [
+      "W",
+      "U",
+      "B",
+      "R",
+      "G"
+    ],
+    "manaValue": 9,
+    "faces": [],
+    "oracleId": "87b22b09-4f6d-4bc5-9cfc-663e4c7c6981",
+    "commanderEligible": true,
+    "keywords": [
+      "Flying",
+      "Eminence"
+    ],
+    "commanderLegal": true
+  },
+  {
+    "name": "Atraxa, Praetors' Voice",
+    "mana": "{G}{W}{U}{B}",
+    "type": "Legendary Creature — Phyrexian Angel Horror",
+    "text": "Flying, vigilance, deathtouch, lifelink\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+    "colors": [
+      "W",
+      "U",
+      "B",
+      "G"
+    ],
+    "power": "4",
+    "toughness": "4",
+    "id": "d0d33d52-3d28-4635-b985-51e126289259",
+    "image": "/cards/d0d33d52-3d28-4635-b985-51e126289259.jpg",
+    "art": "/mats/d0d33d52-3d28-4635-b985-51e126289259.jpg",
+    "artist": "Victor Adame Minguez",
+    "source": "https://scryfall.com/card/2xm/190/atraxa-praetors-voice?utm_source=api",
+    "colorIdentity": [
+      "W",
+      "U",
+      "B",
+      "G"
+    ],
+    "manaValue": 4,
+    "faces": [],
+    "oracleId": "7e6b9b59-cd68-4e3c-827b-38833c92d6eb",
+    "commanderEligible": true,
+    "keywords": [
+      "Deathtouch",
+      "Flying",
+      "Lifelink",
+      "Vigilance",
+      "Proliferate"
+    ],
+    "commanderLegal": true
+  },
+  {
+    "name": "Edgar Markov",
+    "mana": "{3}{R}{W}{B}",
+    "type": "Legendary Creature — Vampire Knight",
+    "text": "Eminence — Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.\nFirst strike, haste\nWhenever Edgar attacks, put a +1/+1 counter on each Vampire you control.",
+    "colors": [
+      "W",
+      "B",
+      "R"
+    ],
+    "power": "4",
+    "toughness": "4",
+    "id": "a577ba08-0aa8-45be-aa83-d5078770127c",
+    "image": "/cards/a577ba08-0aa8-45be-aa83-d5078770127c.jpg",
+    "art": "/mats/a577ba08-0aa8-45be-aa83-d5078770127c.jpg",
+    "artist": "Volkan Baǵa",
+    "source": "https://scryfall.com/card/inr/234/edgar-markov?utm_source=api",
+    "colorIdentity": [
+      "W",
+      "B",
+      "R"
+    ],
+    "manaValue": 6,
+    "faces": [],
+    "oracleId": "41e2790d-49f5-4e98-b8d9-04179f47f13a",
+    "commanderEligible": true,
+    "keywords": [
+      "First strike",
+      "Haste",
+      "Eminence"
+    ],
+    "commanderLegal": true
+  },
+  {
+    "name": "Muldrotha, the Gravetide",
+    "mana": "{3}{B}{G}{U}",
+    "type": "Legendary Creature — Elemental Avatar",
+    "text": "During each of your turns, you may play a land and cast a permanent spell of each permanent type from your graveyard. (If a card has multiple permanent types, choose one as you play it.)",
+    "colors": [
+      "U",
+      "B",
+      "G"
+    ],
+    "power": "6",
+    "toughness": "6",
+    "id": "705b4d97-2f50-47f7-9053-d748f4337553",
+    "image": "/cards/705b4d97-2f50-47f7-9053-d748f4337553.jpg",
+    "art": "/mats/705b4d97-2f50-47f7-9053-d748f4337553.jpg",
+    "artist": "Jason Rainville",
+    "source": "https://scryfall.com/card/ecc/128/muldrotha-the-gravetide?utm_source=api",
+    "colorIdentity": [
+      "U",
+      "B",
+      "G"
+    ],
+    "manaValue": 6,
+    "faces": [],
+    "oracleId": "e4625704-1d52-44e4-804f-2f45644d76ac",
+    "commanderEligible": true,
+    "keywords": [],
+    "commanderLegal": true
+  }
+]

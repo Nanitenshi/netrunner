@@ -1,42 +1,72 @@
-import TavernEnvironment from './TavernEnvironment';
+import {lazy, Suspense, useEffect, useState, type CSSProperties} from 'react';
+import {ArrowRight, ChevronRight, Compass, Diamond, Layers, Settings2, Swords, UserRound, Volume2} from 'lucide-react';
+import type {CardDefinition} from '../shared/cards';
 import type {Settings} from './settings';
-import {isCommander} from '../shared/catalogue';
-import ArtworkPicker from './ArtworkPicker';
-import {cardArt} from './artworks';
-import {cardImage} from './artworks';
-import {useState,type CSSProperties} from 'react';
-import {ArrowUpRight,ArrowRight,Swords,Layers,UserRound,Settings2,Volume2,Compass,Diamond} from 'lucide-react';
-import {cards} from './seed';
-type Destination='lobby'|'arena'|'decks'|'account'|'settings';
-export default function HomeGate({settings,setSettings,name,playing,serverReady,roomCode,playerCount,onNavigate,onDiscord}:{settings:Settings;setSettings:(value:Settings)=>void;name:string;playing:boolean;serverReady:boolean;roomCode?:string;playerCount?:number;onNavigate:(to:Destination)=>void;onDiscord:()=>void}){
- const defaultLegends=['The Ur-Dragon',"Atraxa, Praetors' Voice",'Edgar Markov','Muldrotha, the Gravetide'].map(name=>cards.find(c=>c.name===name)!);
- const legends=defaultLegends.map((fallback,i)=>cards.find(c=>c.id===settings.menuCommanders?.[i]&&isCommander(c))??fallback);
- const [motifsOpen,setMotifsOpen]=useState(false),[motifQuery,setMotifQuery]=useState('');
- const motifChoices=cards.filter(c=>isCommander(c)&&c.name.toLowerCase().includes(motifQuery.toLowerCase())).slice(0,100);
- const changeMotif=(index:number,id:string)=>{const next=legends.map(c=>c.id);next[index]=id;setSettings({...settings,menuCommanders:next});};
- const [legend,setLegend]=useState(0),chosen=legends[legend];
- const commands=[
-  {name:playing?'Partie fortsetzen':'Online spielen',sub:playing?'Laufende Partie öffnen':'Raum erstellen oder beitreten',Icon:Swords,action:()=>onNavigate(playing?'arena':'lobby'),theme:'cyan'},
-  {name:'Deckersteller',sub:'Decks bauen, importieren und verwalten',Icon:Layers,action:()=>onNavigate('decks'),theme:'violet'},
-  {name:playing?'Spielraum':'Freier Testtisch',sub:playing?'Raumcode und Mitspieler':'Lokale Partie zum Testen',Icon:Compass,action:()=>onNavigate(playing?'lobby':'arena'),theme:'gold'},
-  {name:'Konto',sub:'Profil, Anmeldung & Decks',Icon:UserRound,action:()=>onNavigate('account'),theme:'cyan'},
-  {name:'Einstellungen',sub:'Kamera, Karten und Farben anpassen',Icon:Settings2,action:()=>onNavigate('settings'),theme:'violet'},
-  {name:'Sprachkanal',sub:'Deinen hinterlegten Discord-Kanal öffnen',Icon:Volume2,action:onDiscord,theme:'gold'},
- ];
- const menu=(start:number)=><div className={`gate-commands ${start===0?'gate-left':'gate-right'}`}>{commands.slice(start,start+3).map((item,i)=><button className={`gate-command gate-${item.theme}`} onClick={item.action} key={item.name}><span className="gate-command-icon"><item.Icon size={27}/></span><span><small>0{start+i+1}</small><b>{item.name}</b><em>{item.sub}</em></span><ArrowUpRight size={17}/></button>)}</div>;
- return <section className="home-gate" style={{'--gate-art':`url('${cardArt(chosen)}')`} as CSSProperties} aria-label="BatusMTG Hauptmenü">
-  <TavernEnvironment animated={settings.effects}/><div className="gate-art"/><div className="gate-grid"/><div className="gate-beam beam-one"/><div className="gate-beam beam-two"/>
-  <div className="gate-welcome"><span className="gate-live"><i/>{serverReady?'SPIELSERVER ERREICHBAR':'LOKALER SPIELTISCH'}</span><p><b>{name}</b></p></div>
-  <div className="gate-layout">{menu(0)}<div className="gate-center">
-   <div className="gate-title"><h1>BATUS<span>MTG</span></h1><p><i/> COMMANDER <i/></p></div>
-   <div className="gate-summoning" aria-hidden="true"><div className="gate-ring ring-a"/><div className="gate-ring ring-b"/><div className="gate-ring ring-c"/><div className="gate-card-halo"/><img className="gate-flank flank-left" src={cardImage(legends[(legend+1)%4])} alt=""/><img className="gate-flank flank-right" src={cardImage(legends[(legend+2)%4])} alt=""/><img key={chosen.id+cardImage(chosen)} className="gate-legend" src={cardImage(chosen)} alt=""/><div className="gate-plinth"/><div className="gate-sigil"><Diamond size={20}/></div></div>
-   <div className="gate-legend-picker" aria-label="Menümotiv wählen">{legends.map((l,i)=><button key={l.id} aria-label={`Menümotiv ${l.name}`} aria-pressed={i===legend} onClick={()=>setLegend(i)}><img src={cardImage(l)} alt=""/></button>)}</div>
-   <p className="gate-legend-name">{chosen.name}</p><button className="motif-toggle" onClick={()=>setMotifsOpen(v=>!v)} aria-expanded={motifsOpen}>Commander-Motive ändern</button>{motifsOpen&&<div className="motif-editor"><label>Commander-Motiv suchen<input aria-label="Commander-Motiv suchen" value={motifQuery} placeholder="Beliebigen Commander suchen …" onChange={e=>setMotifQuery(e.target.value)}/></label>{legends.map((c,i)=>{const options=[c,...motifChoices.filter(x=>x.id!==c.id)];return <label key={i}>Motiv {i+1}<select aria-label={`Commander-Motiv ${i+1}`} value={c.id} onChange={e=>changeMotif(i,e.target.value)}>{options.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>;})}<ArtworkPicker card={chosen}/><button onClick={()=>setSettings({...settings,menuCommanders:undefined})}>Standardmotive wiederherstellen</button></div>}
-   <button className="gate-play" onClick={()=>onNavigate(playing?'arena':'lobby')}><Swords size={20}/><span>{playing?'PARTIE FORTSETZEN':'ONLINE SPIELEN'}</span><ArrowRight size={20}/></button>
-   <span className="gate-mode">COMMANDER <i/> 2–4 SPIELER</span>
-  </div>{menu(3)}</div>
-  {playing&&<div className="gate-room-status"><span className="gate-live"><i/> PARTIE LÄUFT</span><b>Raum {roomCode}</b><span>{playerCount} Spieler · dein Platz ist reserviert</span><button onClick={()=>onNavigate('arena')}>Partie fortsetzen <ArrowRight size={14}/></button></div>}
+import {cardArt, cardImage} from './artworks';
+import defaultMotifs from './home-motifs.json';
 
- </section>;
+type Destination = 'lobby' | 'arena' | 'decks' | 'account' | 'settings';
+const defaults = defaultMotifs as CardDefinition[];
+const loadMotifEditor = () => import('./HomeMotifEditor');
+const MotifEditor = lazy(loadMotifEditor);
+
+export default function HomeGate({settings, setSettings, playing, serverReady, roomCode, playerCount, onNavigate, onDiscord}: {
+  settings: Settings;
+  setSettings: (value: Settings) => void;
+  playing: boolean;
+  serverReady: boolean;
+  roomCode?: string;
+  playerCount?: number;
+  onNavigate: (to: Destination) => void;
+  onDiscord: () => void;
+}) {
+  const [custom, setCustom] = useState<{ids: string[]; legends: CardDefinition[]} | null>(null);
+  const [motifsOpen, setMotifsOpen] = useState(false);
+  const [legend, setLegend] = useState(0);
+  const ids = settings.menuCommanders;
+  const legends = custom && custom.ids === ids ? custom.legends : defaults;
+  const chosen = legends[legend];
+  useEffect(() => {
+    if (!ids?.length || ids.every((id, i) => defaults[i]?.id === id)) return;
+    let current = true;
+    void loadMotifEditor().then(({resolveMotifs}) => {
+      if (current) setCustom({ids, legends: resolveMotifs(defaults, ids)});
+    }).catch(() => { /* Keep the default art if the catalogue cannot be loaded. */ });
+    return () => {current = false;};
+  }, [ids]);
+
+  const shortcuts = [
+    {label: 'Deckersteller', detail: 'Decks bauen, importieren und verwalten', Icon: Layers, action: () => onNavigate('decks')},
+    ...(playing ? [{label: 'Spielraum', detail: 'Raumcode und Mitspieler', Icon: Swords, action: () => onNavigate('lobby')}] : []),
+    {label: 'Konto', detail: 'Gastprofil oder Discord', Icon: UserRound, action: () => onNavigate('account')},
+    {label: 'Einstellungen', detail: 'Karten, Kamera und Farben', Icon: Settings2, action: () => onNavigate('settings')},
+    {label: 'Sprachkanal', detail: 'Discord öffnen oder einrichten', Icon: Volume2, action: onDiscord},
+  ];
+
+  return <section className="home-gate web-home" aria-label="BATUSMTG Hauptmenü">
+    <div className="web-home-hero">
+      <div className="web-home-copy">
+        <p className="web-home-eyebrow"><Diamond size={15} aria-hidden="true" /> COMMANDER · 2–4 SPIELER</p>
+        <h1>Dein Tisch.<br /><span>Dein Commander.</span></h1>
+        <p className="web-home-summary">Spiele Commander mit deinen Freunden. Erstelle einen Tisch, teile den Raumcode und legt los. Direkt im Browser.</p>
+        <div className="web-home-actions">
+          <button type="button" className="web-home-primary" onClick={() => onNavigate(playing ? 'arena' : 'lobby')}><Swords size={20} aria-hidden="true" />{playing ? 'Partie fortsetzen' : 'Online spielen'}<ArrowRight size={19} aria-hidden="true" /></button>
+          {!playing && <button type="button" className="web-home-secondary" onClick={() => onNavigate('arena')}><Compass size={18} aria-hidden="true" /> Testtisch öffnen</button>}
+        </div>
+        {playing ? <p className="web-home-status"><i /> Raum {roomCode} · {playerCount} Spieler</p> : serverReady && <p className="web-home-status"><i /> Spielserver erreichbar</p>}
+      </div>
+      <div className="web-home-showcase">
+        <div className="web-home-art" style={{'--home-card-art': `url(${JSON.stringify(cardArt(chosen))})`} as CSSProperties}>
+          <img className="web-home-card" src={cardImage(chosen)} alt="" width={161} height={225} decoding="async" />
+          <div className="web-home-art-caption"><span>COMMANDER IM FOKUS</span><strong>{chosen.name}</strong></div>
+        </div>
+        <div className="web-home-motif-controls">
+          <div className="web-home-motif-list" aria-label="Menümotiv wählen">{legends.map((card, index) => <button type="button" key={index} aria-label={`Menümotiv ${index + 1}: ${card.name}`} aria-pressed={index === legend} onClick={() => setLegend(index)}><img src={cardImage(card)} alt="" width={36} height={36} loading="lazy" /></button>)}</div>
+          <button type="button" className="web-home-text-button" aria-expanded={motifsOpen} aria-controls={motifsOpen ? 'web-home-motifs' : undefined} onClick={() => setMotifsOpen(value => !value)}>Motive ändern</button>
+        </div>
+        {motifsOpen && <Suspense fallback={<p role="status">Commander werden geladen …</p>}><MotifEditor legends={legends} active={chosen} onChange={(slot, id) => setSettings({...settings, menuCommanders: legends.map((card, index) => index === slot ? id : card.id)})} onReset={() => setSettings({...settings, menuCommanders: undefined})} /></Suspense>}
+      </div>
+    </div>
+    <nav className="web-home-shortcuts" aria-label="Weitere Bereiche">{shortcuts.map(({label, detail, Icon, action}) => <button type="button" key={label} onClick={action}><Icon size={20} aria-hidden="true" /><span><b>{label}</b><small>{detail}</small></span><ChevronRight size={16} aria-hidden="true" /></button>)}</nav>
+  </section>;
 }
-

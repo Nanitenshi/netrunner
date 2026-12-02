@@ -90,7 +90,7 @@ export default function Tabletop({view,seat,active,settings,setSettings,ownArea,
       onPointerDown={e=>{if(!free||(e.target as HTMLElement).closest('button,input,select,.battlefield-reader'))return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);gesture.current={x:e.clientX,y:e.clientY,pan,rotation,rotate:e.button===2};}}
       onPointerMove={e=>{const g=gesture.current;if(!g)return;if(g.rotate)setRotation(g.rotation+(e.clientX-g.x)*.16);else setPan({x:g.pan.x+e.clientX-g.x,y:g.pan.y+e.clientY-g.y});}}
       onPointerUp={()=>gesture.current=null} onPointerCancel={()=>gesture.current=null}>
-      <TavernEnvironment animated={settings.effects} table/><div className="tt-room-light"/><div className="tt-holo-dust" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} style={{left:`${(i*29+7)%100}%`,top:`${(i*17+11)%100}%`,animationDelay:`-${i*1.3}s`}}/>)}</div>
+      <TavernEnvironment animated={settings.effects} table/>
       <div className="tt-view-caption"><span>{free?'FREIE KAMERA':overview?'GEMEINSAMER TISCH':'KAMERA FIXIERT'}</span><b>{overview?`${view.players.length} Plätze. Ein Spielfeld.`:target===seat?'Deine Playmatte':`${focused?.name} · Playmatte`}</b></div>
       {!overview&&target!==seat&&<button className="tt-back-home" onClick={()=>focusPlayer(seat)}><Home size={14}/> Zurück zu deinem Board <kbd>1</kbd></button>}
       <div className="tt-stage" style={cameraStyle}>

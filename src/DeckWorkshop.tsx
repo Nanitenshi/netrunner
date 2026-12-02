@@ -2,7 +2,7 @@ import CardSearchFilters from './CardSearchFilters';
 import {matchesCard,keywordLabels,type SearchFilters} from '../shared/card-search';
 import DeckListEditor from './DeckListEditor';
 import ArtworkPicker from './ArtworkPicker';
-import {cardImage,cardArt} from './artworks';
+import {cardImage} from './artworks';
 import {uuid} from '../shared/id.ts';
 import {useState,useMemo} from 'react';
 import {isCommander,commanderPair} from '../shared/catalogue';
@@ -52,6 +52,7 @@ export default function DeckWorkshop({user}:{user?:User|null}){
   const pageCount=Math.max(1,Math.ceil(results.length/24));
   const currentPage=Math.min(page,pageCount-1);
   return <div className="workshop">
+      <div className="workshop-heading"><div className="workshop-hero-copy"><h1>Deckersteller</h1></div><span className="catalogue-badge">{catalogueInfo.cards.toLocaleString('de-DE')} Karten · {commanders.length.toLocaleString('de-DE')} Commander</span></div>
     <aside className="deck-library"><div className="workshop-book" aria-hidden="true"><Crown size={28}/></div><span className="micro-label">GESPEICHERTE DECKS</span><h2>Deine Decks <small>{decks.length}</small></h2><button className="nexus-button" onClick={addDeck}><Plus size={16}/> Neues Deck</button>
       {decks.length===0&&<p className="subtle">Erstelle ein Deck oder importiere eine Deckliste.</p>}
       {decks.map(d=><button key={d.id} className={`deck-item ${d.id===activeId?'chosen':''}`} onClick={()=>setActiveId(d.id)}><img src={cardImage(definition(d.commanderId))} alt=""/><span><b>{d.name}</b><small>{countDeck(d)} Karten</small></span><ArrowRight size={14}/></button>)}
@@ -60,7 +61,6 @@ export default function DeckWorkshop({user}:{user?:User|null}){
       {user?.provider==='discord'&&<div className="deck-sync"><button className="nexus-button" onClick={async()=>{try{const remote=await api<{decks:Deck[]}>('/api/decks');const merged=[...remote.decks.filter(d=>!decks.some(local=>local.id===d.id)),...decks];await api('/api/decks',{decks:merged},'PUT');save(merged);setSync('Decks im Konto gespeichert.');}catch(e){setError((e as Error).message);}}}>Im Konto speichern</button><button onClick={async()=>{try{const remote=await api<{decks:Deck[]}>('/api/decks');save([...decks.filter(d=>!remote.decks.some(r=>r.id===d.id)),...remote.decks]);setSync('Decks aus dem Konto geladen.');}catch(e){setError((e as Error).message);}}}>Aus Konto laden</button><p role="status">{sync}</p></div>}
     </aside>
     <section className="workshop-main">
-      <div className="workshop-heading"><div className="workshop-hero-art" aria-hidden="true"><img src={cardArt(deck?definition(deck.commanderId):peek)} alt=""/></div><div className="workshop-hero-copy"><h1>Deckersteller</h1></div><span className="catalogue-badge">{catalogueInfo.cards.toLocaleString('de-DE')} Karten · {commanders.length.toLocaleString('de-DE')} Commander</span></div>
       {error&&<p role="alert" className="validation">{error}</p>}
       <DeckImport onImport={next=>{save([...decks,next]);setActiveId(next.id);setCommanderQuery('');setPeek(definition(next.commanderId));setTab('deck');}}/>
       {deck?<><div className="deck-editor-bar"><input aria-label="Deckname" value={deck.name} maxLength={60} onChange={e=>update({...deck,name:e.target.value})}/><b>{countDeck(deck)}<small> Karten</small></b><button title="Deck duplizieren" aria-label="Deck duplizieren" onClick={()=>{const clone={...structuredClone(deck),id:uuid(),name:`${deck.name} · Kopie`};save([...decks,clone]);setActiveId(clone.id);}}><Copy size={17}/></button><button className="export-deck" onClick={exportDeck}>Exportieren</button><button aria-label="Leeres Deck löschen" title="Zum Löschen zuerst die Karten entfernen" disabled={Object.keys(deck.quantities).length>0} onClick={()=>{save(decks.filter(d=>d.id!==deck.id));setActiveId(null);}}><Trash2 size={16}/></button></div>
@@ -74,7 +74,7 @@ export default function DeckWorkshop({user}:{user?:User|null}){
       <p className="subtle">Katalogstand: {new Date(catalogueInfo.updated).toLocaleDateString('de-DE')}. Neue Bilder werden online geladen. Kartentexte und Kosten werden bei Bedarf manuell abgewickelt.</p>
       {results.length===0&&<p className="subtle">Keine passende Karte im Commander-Katalog.</p>}</section>}
     </section>
-    <aside className="workshop-preview"><span className="preview-kicker">KARTENVORSCHAU</span><div className="workshop-card-stage"><div className="workshop-mana-halo" aria-hidden="true"/><img key={peek.id} src={cardImage(peek)} alt={peek.name}/></div><h3>{peek.name}</h3><CardCharacteristics card={peek}/><ArtworkPicker card={peek}/><p>{peek.text}</p></aside>
+    <aside className="workshop-preview"><span className="preview-kicker">KARTENVORSCHAU</span><div className="workshop-card-stage"><img key={peek.id} src={cardImage(peek)} alt={peek.name}/></div><h3>{peek.name}</h3><CardCharacteristics card={peek}/><ArtworkPicker card={peek}/><p>{peek.text}</p></aside>
   </div>;
 }
 
